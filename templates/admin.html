@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<section class="grid three">
+    <div class="card"><h3>Total Students</h3><p class="big">{{ user_count }}</p></div>
+    {% for item in mood_stats %}
+        <div class="card"><h3>{{ item.mood }}</h3><p class="big">{{ item.total }}</p></div>
+    {% endfor %}
+</section>
+
+<div class="card">
+    <h3>Counselor Requests</h3>
+    <table>
+        <tr><th>Student</th><th>Reason</th><th>Urgency</th><th>Status</th><th>Action</th></tr>
+        {% for r in requests %}
+        <tr>
+            <td>{{ r.name }}<br><span class="muted">{{ r.email }}</span></td>
+            <td>{{ r.reason }}</td>
+            <td>{{ r.urgency }}</td>
+            <td>{{ r.status }}</td>
+            <td>
+                <a href="{{ url_for('update_request', req_id=r.id, status='Reviewed') }}">Reviewed</a> |
+                <a href="{{ url_for('update_request', req_id=r.id, status='Closed') }}">Closed</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No counselor requests yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="tag">Student Wellness & Support Platform</p>
+        <h1>Track your mood, write privately, and request support when needed.</h1>
+        <p>APEX MindCare helps students build awareness, manage stress, and connect with counselor support in a simple and safe way.</p>
+        <div class="actions">
+            <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+            <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h3>Today’s reminder</h3>
+        <p>Take a deep breath. You do not have to handle everything alone.</p>
+    </div>
+</section>
+
+<section class="grid three">
+    <div class="card"><h3>Mood Tracker</h3><p>Record daily mood with optional notes.</p></div>
+    <div class="card"><h3>Private Journal</h3><p>Write your thoughts safely and privately.</p></div>
+    <div class="card"><h3>Counselor Request</h3><p>Ask for support from a counselor or teacher.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>Request Counselor Support</h2>
+    <form method="post">
+        <label>Reason for request</label>
+        <textarea name="reason" rows="6" required placeholder="Briefly explain what support you need..."></textarea>
+        <label>Urgency</label>
+        <select name="urgency">
+            <option>Normal</option>
+            <option>Important</option>
+            <option>Urgent</option>
+        </select>
+        <button class="btn" type="submit">Submit Request</button>
+    </form>
+</div>
+{% endblock %}

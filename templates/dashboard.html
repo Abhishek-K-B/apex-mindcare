@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ session.get('name') }}</h2>
+<section class="grid four">
+    <a class="card link-card" href="{{ url_for('mood') }}"><h3>Daily Mood</h3><p>Record how you feel today.</p></a>
+    <a class="card link-card" href="{{ url_for('journal') }}"><h3>Journal</h3><p>Write a private diary entry.</p></a>
+    <a class="card link-card" href="{{ url_for('counselor_request') }}"><h3>Ask Support</h3><p>Request counselor help.</p></a>
+    <a class="card link-card" href="{{ url_for('tips') }}"><h3>Stress Tips</h3><p>Simple wellness practices.</p></a>
+</section>
+
+<div class="grid two">
+    <div class="card">
+        <h3>Recent Mood Entries</h3>
+        {% for item in moods %}
+            <p><strong>{{ item.mood }}</strong> — {{ item.created_at }}<br><span class="muted">{{ item.note }}</span></p>
+        {% else %}<p class="muted">No mood entries yet.</p>{% endfor %}
+    </div>
+    <div class="card">
+        <h3>Recent Journal Entries</h3>
+        {% for item in journals %}
+            <p><strong>{{ item.title }}</strong> — {{ item.created_at }}</p>
+        {% else %}<p class="muted">No journal entries yet.</p>{% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h3>Your Counselor Requests</h3>
+    {% for item in requests %}
+        <p><strong>{{ item.urgency }}</strong> | {{ item.status }} | {{ item.created_at }}<br>{{ item.reason }}</p>
+    {% else %}<p class="muted">No requests submitted.</p>{% endfor %}
+</div>
+{% endblock %}

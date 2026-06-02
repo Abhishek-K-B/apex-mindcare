@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2>Daily Mood Tracker</h2>
+    <form method="post">
+        <label>How are you feeling today?</label>
+        <select name="mood" required>
+            <option value="Happy">😊 Happy</option>
+            <option value="Okay">🙂 Okay</option>
+            <option value="Stressed">😟 Stressed</option>
+            <option value="Sad">😢 Sad</option>
+        </select>
+        <label>Optional note</label>
+        <textarea name="note" rows="4" placeholder="Write a short note..."></textarea>
+        <button class="btn" type="submit">Save Mood</button>
+    </form>
+</div>
+{% endblock %}
